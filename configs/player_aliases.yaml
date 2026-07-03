@@ -1,0 +1,16 @@
+metadata:
+  purpose: Manual player alias and override mapping skeleton.
+  status: skeleton_only
+  rule: Do not merge players unless identity confidence is high.
+  provider_coverage_claim: none
+
+aliases: []
+
+# Example manual override shape, kept commented until manually verified records exist:
+# manual_overrides:
+#   - alias: Example Player
+#     canonical_player_id: player_example_001
+#     team: Example FC
+#     season: 2024
+#     reason: Manually verified local CSV alias.
+manual_overrides: []

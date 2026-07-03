@@ -1,0 +1,316 @@
+database_path: data/processed/football_intelligence.sqlite3
+raw_matches_path: data/raw/matches.csv
+raw_data_dir: data/raw
+interim_data_dir: data/interim
+processed_data_dir: data/processed
+external_data_dir: data/external
+archive_data_dir: data/archive
+sample_matches_path: data/raw/sample_matches.csv
+processed_feature_path: data/processed/feature_rows.csv
+models_dir: models
+reports_dir: reports
+cache_dir: cache
+random_seed: 42
+branding:
+  app_name: "Strike-Thru"
+  tagline: "The scores you need"
+  logo_dark_path: "assets/branding/strike-thru_logo_dark.png"
+  logo_light_path: "assets/branding/strike-thru_logo_light.png"
+  icon_path: "assets/branding/strike-thru_icon.png"
+  mark_path: "assets/branding/strike-thru_mark.png"
+  wordmark_path: "assets/branding/strike-thru_wordmark.png"
+  monochrome_path: "assets/branding/strike-thru_logo_monochrome.png"
+  favicon_path: "assets/branding/favicon.png"
+  show_branding_logo: true
+production_bootstrap_optimizer: evo_dev_no_bo
+guarded_mature_optimizer_candidate: evo_dev_delayed_bo
+evo_dev_delayed_bo_requires_corrected_benchmark_gate: true
+default_optimizer: evo_dev_delayed_bo
+bo_activation_valid_evaluations: 50
+bo_activation_generations: 5
+bo_activation_stagnation_generations: 3
+bo_candidate_pool_size: 20
+bo_min_training_points: 50
+bo_acquisition_function: expected_improvement_with_uncertainty
+bo_uncertainty_weight: 0.35
+bo_expected_improvement_weight: 0.50
+bo_niche_value_weight: 0.10
+bo_complexity_penalty_weight: 0.05
+bo_fallback_to_evo_dev: true
+benchmark_optimizer_modes:
+  - bo
+  - niche_bo
+  - evo_dev_no_bo
+  - evo_dev_delayed_bo
+  - random_baseline
+
+team_elo:
+  starting_rating: 1500
+  k_factor: 30
+  home_advantage: 60
+  neutral_home_advantage: 0
+  max_goal_difference_multiplier: 1.75
+  competition_weights:
+    friendly: 0.75
+    league: 1.00
+    domestic_cup: 1.05
+    continental_club: 1.15
+    qualifier: 1.20
+    major_tournament_group: 1.30
+    major_tournament_knockout: 1.50
+    final: 1.75
+    unknown: 1.00
+
+elo:
+  starting_rating: 1500
+  k_factor: 30
+  home_advantage: 60
+  neutral_home_advantage: 0
+  max_goal_difference_multiplier: 1.75
+  competition_weights:
+    friendly: 0.75
+    league: 1.00
+    domestic_cup: 1.05
+    continental_club: 1.15
+    qualifier: 1.20
+    major_tournament_group: 1.30
+    major_tournament_knockout: 1.50
+    final: 1.75
+    unknown: 1.00
+
+player_elo:
+  enabled: false
+  starting_rating: 1500
+  k_factor: 20
+  minutes_weighting: true
+  minimum_minutes: 15
+  fallback_to_team_rating: true
+
+rolling_windows:
+  - 5
+  - 10
+
+monte_carlo:
+  enabled: true
+  simulations: 10000
+  max_goals: 6
+  random_seed: 42
+
+walk_forward:
+  enabled: true
+  initial_train_seasons: 3
+  step_matches: 100
+  min_train_matches: 500
+  validation_window_matches: 100
+  test_window_matches: 100
+
+manager_change_features:
+  enabled: false
+  transition_window_matches: 10
+  minimum_matches_under_manager: 5
+  neutral_default: 0
+
+validation_split:
+  strategy: chronological
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  locked_final_test: true
+
+validation_thresholds:
+  max_log_loss_regression: 0.05
+  max_brier_regression: 0.03
+  min_calibration_bin_count: 20
+  require_no_leakage_tests: true
+  require_walk_forward_report: true
+
+model_registry:
+  enabled: true
+  registry_table: model_registry
+  artifact_dir: models
+  report_dir: reports
+  champion_status: champion
+  challenger_status: challenger
+
+champion_challenger:
+  enabled: true
+  champion_model_path: models/champion_model.joblib
+  challenger_model_path: models/challenger_model.joblib
+  promotion_metric: log_loss
+  minimum_improvement: 0.01
+
+evo_devo:
+  enabled: false
+  role: system_improvement_only
+  may_change_probabilities: false
+  protected_hubs:
+    - data_ingestion
+    - database
+    - feature_rows
+    - locked_test_reports
+  audit_report_path: reports/evo_devo_audit.md
+  phase_gate_required: true
+
+evo_dev:
+  enabled: false
+  role: system_improvement_only
+  may_predict_matches_directly: false
+  may_change_probabilities: false
+  production_bootstrap_optimizer: evo_dev_no_bo
+  guarded_mature_optimizer_candidate: evo_dev_delayed_bo
+  evo_dev_delayed_bo_requires_corrected_benchmark_gate: true
+  default_optimizer: evo_dev_delayed_bo
+  bo_activation_valid_evaluations: 50
+  bo_activation_generations: 5
+  bo_activation_stagnation_generations: 3
+  bo_candidate_pool_size: 20
+  bo_min_training_points: 50
+  bo_acquisition_function: expected_improvement_with_uncertainty
+  bo_uncertainty_weight: 0.35
+  bo_expected_improvement_weight: 0.50
+  bo_niche_value_weight: 0.10
+  bo_complexity_penalty_weight: 0.05
+  bo_fallback_to_evo_dev: true
+  benchmark_optimizer_modes:
+    - bo
+    - niche_bo
+    - evo_dev_no_bo
+    - evo_dev_delayed_bo
+    - random_baseline
+  protected_hubs:
+    - data_ingestion
+    - database
+    - feature_rows
+    - locked_test_reports
+
+map_elites:
+  enabled: false
+  archive_path: data/archive/map_elites
+  dimensions:
+    - calibration_quality
+    - feature_simplicity
+    - data_coverage
+  max_candidates_per_cell: 3
+
+novelty:
+  enabled: false
+  minimum_distance: 0.15
+  archive_path: data/archive/novelty
+
+alps:
+  enabled: false
+  youth_protection: true
+  max_age_per_layer:
+    - 3
+    - 10
+    - 30
+
+complexity_penalty:
+  enabled: true
+  max_feature_count_without_penalty: 40
+  penalty_per_extra_feature: 0.001
+
+missing_data_warnings:
+  enabled: true
+  fail_on_required_missing: true
+  warn_on_advanced_missing: true
+  coverage_report_path: reports/data_coverage_notes.md
+
+momentum:
+  enabled: false
+  live_only: true
+  lookback_minutes: 15
+  neutral_default: 0.0
+
+positioning:
+  enabled: false
+  requires_event_or_tracking_data: true
+  neutral_default: 0.0
+
+player_value:
+  enabled: false
+  method: future_phase
+  neutral_default: 0.0
+
+news_injury:
+  enabled: false
+  sources_config: configs/data_sources.yaml
+  require_source_timestamp: true
+  neutral_default: 0.0
+
+llm:
+  enabled: false
+  provider: none
+  model_name: none
+  api_key_env_var: FOOTBALL_LLM_API_KEY
+  fallback_mode: rule_based
+  may_change_probabilities: false
+
+tracking:
+  enabled: true
+  default_region: "europe"
+  default_competition_group: "top_5_major_leagues"
+  auto_track_top_5: true
+  live_tracking_enabled: true
+  pre_match_tracking_enabled: true
+  post_match_tracking_enabled: true
+  offline_cache_only_default: false
+  fail_closed_on_forbidden_source: true
+  top_5_major_leagues:
+    - competition_key: "england_premier_league"
+      display_name: "English Premier League"
+      country: "England"
+      continent: "Europe"
+      confederation: "UEFA"
+      competition_type: "domestic_league"
+      enabled: true
+    - competition_key: "spain_la_liga"
+      display_name: "Spanish La Liga"
+      country: "Spain"
+      continent: "Europe"
+      confederation: "UEFA"
+      competition_type: "domestic_league"
+      enabled: true
+    - competition_key: "italy_serie_a"
+      display_name: "Italian Serie A"
+      country: "Italy"
+      continent: "Europe"
+      confederation: "UEFA"
+      competition_type: "domestic_league"
+      enabled: true
+    - competition_key: "germany_bundesliga"
+      display_name: "German Bundesliga"
+      country: "Germany"
+      continent: "Europe"
+      confederation: "UEFA"
+      competition_type: "domestic_league"
+      enabled: true
+    - competition_key: "france_ligue_1"
+      display_name: "French Ligue 1"
+      country: "France"
+      continent: "Europe"
+      confederation: "UEFA"
+      competition_type: "domestic_league"
+      enabled: true
+  source_priority:
+    fixtures: [football_data_org, api_football, football_data_co_uk, manual_csv]
+    live_scores: [football_data_org, api_football]
+    live_events: [api_football]
+    lineups: [api_football, football_data_org, manual_csv]
+    standings: [football_data_org, api_football]
+    results: [football_data_org, football_data_co_uk, api_football, manual_csv]
+  refresh_intervals:
+    offseason_hours: 24
+    normal_day_hours: 6
+    matchday_hours: 1
+    pre_kickoff_minutes: 15
+    lineup_window_minutes_before_kickoff: 120
+    live_score_seconds: 60
+    live_events_seconds: 90
+    halftime_seconds: 60
+    post_match_minutes: 15
+  live_cutoff_rules:
+    never_use_future_events: true
+    max_live_poll_lag_minutes_warning: 5
+    stale_live_data_after_minutes: 10
+    final_score_confirmation_required: true

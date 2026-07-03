@@ -1,0 +1,267 @@
+free_data_only: true
+allow_paid_sources: false
+allow_odds_sources: false
+allow_gambling_sources: false
+allow_unsafe_scraping: false
+
+sources:
+  matches:
+    - name: sample_matches_csv
+      type: csv
+      path: data/raw/sample_matches.csv
+      license: local_sample
+      provenance: repository_sample
+      access_method: local_file
+      terms_url: none
+      enabled: true
+  tier_1_core_results:
+    - local_csv
+    - football_data_co_uk
+    - datahub_football
+    - engsoccerdata
+    - openfootball
+    - international_results
+  tier_2_match_statistics:
+    - football_data_co_uk
+    - datahub_football
+    - kaggle_european_soccer_database
+  tier_3_event_and_lineup_data:
+    - statsbomb_open_data
+    - wyscout_public_data
+    - kaggle_european_soccer_database
+  tier_4_live_api_data:
+    - football_data_org_api
+    - api_football
+    - manual_news
+  tier_5_proxy_or_experimental:
+    - kaggle_ea_fifa_player_attributes
+  news:
+    enabled: false
+    require_timestamp: true
+    feeds: []
+  injuries:
+    enabled: false
+    require_timestamp: true
+    feeds: []
+
+cache:
+  directory: cache
+  refresh_hours: 24
+
+blocked_source_types:
+  - odds
+  - bookmaker
+  - wagering
+  - provider_prediction_endpoint
+  - unsafe_scraping
+  - paywalled_without_permission
+
+blocked_field_patterns:
+  - odds
+  - bookmaker
+  - b365
+  - bbmx
+  - bbav
+  - psh
+  - psd
+  - psa
+  - maxh
+  - maxd
+  - maxa
+  - avgh
+  - avgd
+  - avga
+  - asian_handicap
+  - over_under
+  - closing_odds
+  - provider_prediction
+
+official_api_policy:
+  require_environment_api_keys: true
+  require_rate_limit_protection: true
+  require_caching: true
+  cache_dir: cache
+  football_data_org_api_key_env_var: FOOTBALL_DATA_ORG_API_KEY
+  api_football_api_key_env_var: API_FOOTBALL_API_KEY
+  api_football_forbidden_endpoints:
+    - odds
+    - bookmakers
+    - predictions
+    - betting
+
+registered_sources:
+  football_data_org:
+    enabled: true
+    access_mode: automatic_api
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: true
+    api_key_env_var: FOOTBALL_DATA_ORG_API_KEY
+    cache_ttl_hours: 24
+    source_url: https://api.football-data.org
+    terms_url: https://www.football-data.org/documentation/quickstart
+    licence_or_usage_notes: "Use only permitted API access with caching and rate-limit protection."
+    rate_limit_policy:
+      requests_per_minute: 10
+      backoff_seconds: 60
+    allowed_data_layers: [fixtures, results, live_scores, standings, teams, squads]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+    top5_competition_mappings:
+      england_premier_league: PL
+      spain_la_liga: PD
+      italy_serie_a: SA
+      germany_bundesliga: BL1
+      france_ligue_1: FL1
+
+  api_football:
+    enabled: false
+    access_mode: automatic_api
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: true
+    api_key_env_var: API_FOOTBALL_API_KEY
+    cache_ttl_hours: 6
+    source_url: https://v3.football.api-sports.io
+    terms_url: https://www.api-football.com/terms
+    licence_or_usage_notes: "Optional legal API access only when configured by the user."
+    rate_limit_policy:
+      requests_per_minute: 10
+      backoff_seconds: 60
+    allowed_data_layers: [fixtures, results, live_scores, live_events, lineups, substitutions, cards, injuries, match_statistics]
+    forbidden_fields: [odds, bookmaker, bookmakers, predictions, betting, market, stake, profit, tip]
+
+  football_data_co_uk:
+    enabled: true
+    access_mode: automatic_static_file
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: false
+    cache_ttl_hours: 24
+    source_url: https://www.football-data.co.uk
+    terms_url: https://www.football-data.co.uk/notes.txt
+    licence_or_usage_notes: "Static CSV results/statistics only; forbidden fields are dropped before storage."
+    rate_limit_policy:
+      requests_per_minute: 5
+      backoff_seconds: 60
+    allowed_data_layers: [fixtures, results, match_statistics]
+    forbidden_fields: [odds, bookmaker, b365, bbmx, bbav, psh, psd, psa, maxh, maxd, maxa, avgh, avgd, avga, asian_handicap, over_under, closing_odds, betting, market, stake, profit, tip, prediction]
+
+  clubelo:
+    enabled: true
+    access_mode: automatic_static_file
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: false
+    cache_ttl_hours: 24
+    source_url: https://clubelo.com
+    terms_url: https://clubelo.com
+    licence_or_usage_notes: "Use only as external pre-match strength context with as-of dates."
+    allowed_data_layers: [elo_strength]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  wikidata_sparql:
+    enabled: true
+    access_mode: automatic_api
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: false
+    cache_ttl_hours: 168
+    source_url: https://query.wikidata.org/sparql
+    terms_url: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+    licence_or_usage_notes: "Public identity/context metadata; verify claims and preserve provenance."
+    rate_limit_policy:
+      requests_per_minute: 5
+      backoff_seconds: 60
+    allowed_data_layers: [team_identity, competition_context, manager_context]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  gdelt:
+    enabled: true
+    access_mode: automatic_api
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: false
+    cache_ttl_hours: 6
+    source_url: https://api.gdeltproject.org/api/v2
+    terms_url: https://www.gdeltproject.org
+    licence_or_usage_notes: "News discovery only. Structured facts require evidence parsing and confidence labels."
+    allowed_data_layers: [news_context]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  guardian_open_platform:
+    enabled: false
+    access_mode: automatic_api
+    auto_fetch_allowed: true
+    manual_download_required: false
+    requires_api_key: true
+    api_key_env_var: GUARDIAN_API_KEY
+    cache_ttl_hours: 6
+    source_url: https://open-platform.theguardian.com
+    terms_url: https://open-platform.theguardian.com/terms-and-conditions
+    licence_or_usage_notes: "Optional news source with user-provided legal API key."
+    allowed_data_layers: [news_context]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  statsbomb_open_data:
+    enabled: true
+    access_mode: manual_download
+    auto_fetch_allowed: false
+    manual_download_required: true
+    requires_api_key: false
+    raw_path: data/raw/statsbomb_open_data
+    licence_or_usage_notes: "Manual/local open data only unless explicitly reconfigured by source terms."
+    allowed_data_layers: [events, lineups, passes, shots, xg, positional_freeze_frame]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  wyscout_public_event_dataset:
+    enabled: true
+    access_mode: manual_download
+    auto_fetch_allowed: false
+    manual_download_required: true
+    requires_api_key: false
+    raw_path: data/raw/wyscout_public_event_dataset
+    licence_or_usage_notes: "Manual/local public event files only."
+    allowed_data_layers: [events, lineups, passes, shots]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  metrica_sample_tracking_data:
+    enabled: true
+    access_mode: manual_download
+    auto_fetch_allowed: false
+    manual_download_required: true
+    requires_api_key: false
+    raw_path: data/raw/metrica_sample_tracking_data
+    licence_or_usage_notes: "Manual/local sample tracking files only."
+    allowed_data_layers: [tracking, positional_freeze_frame]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  manual_csv:
+    enabled: true
+    access_mode: manual_csv
+    auto_fetch_allowed: false
+    manual_download_required: true
+    requires_api_key: false
+    raw_path: data/raw
+    licence_or_usage_notes: "User-provided local CSV files."
+    allowed_data_layers: [fixtures, results, match_results, manager_context, news_context]
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+  betting_or_odds_sources:
+    enabled: false
+    access_mode: blocked
+    auto_fetch_allowed: false
+    manual_download_required: false
+    requires_api_key: false
+    is_blocked: true
+    blocked_reason: "Betting, odds, bookmaker, market, tips, and provider prediction data are forbidden."
+    licence_or_usage_notes: "Blocked by project policy."
+    allowed_data_layers: []
+    forbidden_fields: [odds, bookmaker, prediction, market, stake, profit, tip]
+
+top5_source_priority:
+  fixtures: [football_data_org, api_football, football_data_co_uk, manual_csv]
+  live_scores: [football_data_org, api_football]
+  live_events: [api_football]
+  lineups: [api_football, football_data_org, manual_csv]
+  standings: [football_data_org, api_football]
+  results: [football_data_org, football_data_co_uk, api_football, manual_csv]

@@ -1,0 +1,31 @@
+# Full Data Source Registry
+
+- **openfootball_football_json** (available_or_configurable): match_results, fixtures, competition_context
+- **openfootball_football_db** (available_or_configurable): match_results, fixtures
+- **openfootball_worldcup_json** (available_or_configurable): match_results, fixtures, national_team_context
+- **openfootball_euro_json** (available_or_configurable): match_results, fixtures, national_team_context
+- **martj_international_results** (available_or_configurable): match_results, international_context
+- **engsoccerdata** (available_or_configurable): match_results, fixtures
+- **football_data_org** (available_or_configurable): fixtures, standings, match_results, teams, squads
+- **statsbomb_open_data** (available_or_configurable): events, passes, shots, lineups, positional_freeze_frame
+- **statsbombpy** (available_or_configurable): events, passes, shots, lineups, positional_freeze_frame
+- **wyscout_public_event_dataset** (available_or_configurable): events, passes, shots, duels
+- **metrica_sample_tracking_data** (available_or_configurable): tracking, positional_freeze_frame
+- **friends_of_tracking_laurie_on_tracking** (available_or_configurable): tracking, tactical_shape
+- **soccerdata** (available_or_configurable): standings, external_rankings, aggregate_passing
+- **worldfootballR** (available_or_configurable): match_results, fixtures, standings
+- **understat** (available_or_configurable): xg, shots
+- **clubelo** (available_or_configurable): external_rankings, elo_strength
+- **fifa_world_ranking** (available_or_configurable): external_rankings, national_team_context
+- **uefa_coefficients** (available_or_configurable): external_rankings, competition_context
+- **wikidata_sparql** (available_or_configurable): team_identity, player_identity, manager_context, transfer_context
+- **gdelt** (available_or_configurable): news_context
+- **guardian_open_platform** (available_or_configurable): news_context
+- **official_club_sources** (available_or_configurable): news_context, injury_suspension_context, manager_context
+- **official_league_sources** (available_or_configurable): fixtures, news_context, standings
+- **official_federation_sources** (available_or_configurable): fixtures, national_team_context, international_squad_context
+- **manual_csv** (available_or_configurable): match_results, news_context, manager_context, transfer_context
+- **club_annual_reports** (available_or_configurable): financial_proxy_context
+- **deloitte_money_league** (available_or_configurable): financial_proxy_context
+- **uefa_finance_reports** (available_or_configurable): financial_proxy_context
+- **blocked_betting_source** (blocked): no usable layers

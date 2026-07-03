@@ -1,0 +1,9 @@
+project_name: football_intelligence_model
+python_version: "3.11"
+model:
+  outcome_model: logistic_regression
+  goal_model: linear_regression
+  score_simulator: poisson
+features:
+  rolling_window: 5
+  initial_elo: 1500

@@ -1,0 +1,57 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+.streamlit/secrets.toml
+
+# Local databases and generated data
+*.sqlite
+*.sqlite3
+data/processed/*.sqlite3
+cache/
+logs/
+*.log
+
+# Raw/interim/generated data
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/archive/
+
+# Large model artifacts
+models/*.joblib
+models/*.pkl
+models/*.pickle
+models/*.bin
+models/*.onnx
+
+# Generated reports
+reports/*.html
+reports/*.csv
+reports/*.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
